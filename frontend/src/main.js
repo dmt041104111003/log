@@ -4,7 +4,11 @@ const $ = id => document.getElementById(id);
 const statuses = { SUCCESS: 'Thành công', FAILED: 'Thất bại', ERROR: 'Lỗi' };
 const label = value => Object.hasOwn(statuses, value) ? statuses[value] : value;
 const size = 20;
-let entries = [], page = 0, loadId = 0;
+let entries = [
+  { timestamp: '2026-12-14 09:15', module: 'Đơn hàng', action: 'Duyệt đơn', actor: 'Quản lý mẫu', resourceId: 'DEMO-001', status: 'SUCCESS', before: { status: 'Chờ duyệt' }, after: { status: 'Đã duyệt' } },
+  { timestamp: '2026-12-14 09:10', module: 'Kho', action: 'Tạo phiếu nhập', actor: 'Nhân viên mẫu', resourceId: 'DEMO-002', status: 'SUCCESS', after: { quantity: 120, unit: 'kg' } },
+  { timestamp: '2026-12-14 09:02', module: 'Vận chuyển', action: 'Xác nhận xuất kho', actor: 'Nhân viên mẫu', resourceId: 'DEMO-003', status: 'FAILED', message: 'Số lượng yêu cầu vượt tồn kho.', before: { available: 20 }, after: { available: 20 } },
+], page = 0, loadId = 0;
 
 function cell(parent, tag, value, classes = '') {
   const node = document.createElement(tag);
@@ -82,5 +86,6 @@ $('file').onchange = async () => {
 $('search').oninput = $('status').onchange = () => { page = 0; render(); };
 $('prev').onclick = () => { page--; render(); };
 $('next').onclick = () => { page++; render(); };
-$('notice').textContent = 'Chọn tệp log để bắt đầu.';
+$('status').append(new Option('Thành công', 'SUCCESS'), new Option('Thất bại', 'FAILED'));
+$('notice').textContent = 'Đang hiển thị dữ liệu minh họa. Không kết nối backend.';
 render();
