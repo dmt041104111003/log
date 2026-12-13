@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="dark">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nhật ký nghiệp vụ</title></head>
+<body>
+<main class="container py-5">
+  <header class="mb-4"><span class="badge text-bg-primary mb-2">LOG / AUDIT</span><h1>Nhật ký nghiệp vụ</h1><p class="text-body-secondary">Tra cứu hoạt động và kiểm tra thay đổi dữ liệu. Tệp được xử lý trong trình duyệt.</p></header>
+  <section class="row g-3 mb-4" id="metrics" aria-label="Thống kê"></section>
+  <section class="card shadow-sm"><div class="card-body">
+    <div class="row g-3 mb-3">
+      <div class="col-md-5"><label for="file" class="form-label">Nhập JSON hoặc JSONL</label><input class="form-control" type="file" id="file" accept=".json,.jsonl,.ndjson"></div>
+      <div class="col-md-4"><label for="search" class="form-label">Tìm kiếm</label><input id="search" class="form-control" placeholder="Người thao tác, nghiệp vụ, mã..."></div>
+      <div class="col-md-3"><label for="status" class="form-label">Trạng thái</label><select id="status" class="form-select"><option value="">Tất cả</option></select></div>
+    </div>
+    <p id="notice" role="status" class="text-body-secondary"></p>
+    <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Thời điểm</th><th>Phân hệ</th><th>Thao tác</th><th>Người thực hiện</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="d-flex gap-2 align-items-center"><button id="prev" class="btn btn-sm btn-outline-secondary">Trang trước</button><span id="page"></span><button id="next" class="btn btn-sm btn-outline-secondary">Trang sau</button></div>
+  </div></section>
+</main>
+<dialog id="detail" class="rounded border p-4 bg-body text-body" style="width:min(92vw,850px);max-height:85vh">
+  <div class="d-flex justify-content-between gap-3"><h2 class="h4">Chi tiết bản ghi</h2><form method="dialog"><button class="btn btn-outline-secondary">Đóng</button></form></div>
+  <pre id="metadata" class="mt-3"></pre>
+  <div class="row g-3"><section class="col-md-6"><h3 class="h6">Trước thay đổi</h3><pre id="before" class="bg-body-tertiary rounded p-3"></pre></section><section class="col-md-6"><h3 class="h6">Sau thay đổi</h3><pre id="after" class="bg-body-tertiary rounded p-3"></pre></section></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
